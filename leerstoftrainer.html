@@ -1,0 +1,174 @@
+<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Leerstoftrainer</title><style>
+*{box-sizing:border-box}body{font:16px system-ui;background:#f1f5f9;color:#17283c;margin:0}main{max-width:850px;margin:auto;padding:24px}header{margin-bottom:24px}h1{margin:0;color:#123e65}h2{font-size:23px}small,.muted{color:#53677b}section{background:white;border:1px solid #dce5ed;border-radius:16px;padding:24px;margin:16px 0}button,input,select,textarea{font:inherit}button{background:#175b85;color:white;border:0;border-radius:8px;padding:12px 18px;cursor:pointer;margin:4px 4px 4px 0}button.secondary{background:#e8eff5;color:#173c58}button:disabled{opacity:.45;cursor:default}input,select,textarea{padding:10px;border:1px solid #b8c8d6;border-radius:7px;max-width:100%}textarea{width:100%}label{display:block;margin:10px 0}.choice{padding:12px;border:1px solid #dce5ed;border-radius:8px;display:flex;gap:12px;align-items:center}.choice input{flex-shrink:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.grid select{width:100%}progress{width:100%;accent-color:#175b85} .good{color:#167448}.bad{color:#b52e35}.feedback{background:#f1f5f9;padding:16px;border-radius:8px;margin:12px 0}img{max-width:100%;max-height:400px} [hidden]{display:none!important} @media(max-width:500px){main{padding:12px}section{padding:16px}}
+</style><main><header><small>STUDIEPLATFORM · V1.0</small><h1>Leerstoftrainer</h1><p class="muted">Leer actief. Herhaal je fouten. Bouw kennis op.</p></header><section id="setup"><h2 id="course"></h2><label>Importeer een cursus (JSON) <input id="file" type="file" accept=".json,application/json"></label><div id="error" role="alert" class="bad"></div><div class="grid"><label>Hoofdstuk<select id="chapter"></select></label><label>Studiemodus<select id="mode"><option value="learn">Oefenen</option><option value="exam">Examen</option><option value="wrong">Fouten trainen</option><option value="adaptive">Adaptief</option><option value="terms">Begrippentrainer</option><option value="daily">Dagelijkse herhaling</option></select></label><label>Aantal vragen<select id="count"><option selected>10</option><option>20</option><option>30</option><option value="99999">Alle</option></select></label><label>Moeilijkheid<select id="difficulty"><option value="all">Alle</option><option value="1">Basis</option><option value="2">Inzicht</option><option value="3">Toepassing</option></select></label><label>Prioriteit<select id="priority"><option value="all">Alle</option><option value="high">✓ Belangrijk</option><option value="medium">● Gemiddeld</option><option value="low">× Aanvullend</option></select></label></div><button id="start">Start training</button><div id="stats"></div><button class="secondary" id="reset">Wis voortgang</button></section><section id="quiz" hidden><button class="secondary" id="quit">← Instellingen</button><p id="counter"></p><progress id="progress"></progress><small id="meta"></small><h2 id="question"></h2><div id="picture"></div><div id="answer"></div><div id="feedback" aria-live="polite"></div><button id="check">Controleer</button><button id="next" hidden>Volgende</button></section><section id="finish" hidden><h2>Resultaat</h2><div id="report"></div><button id="retry">Herhaal fouten</button><button class="secondary" id="home">Nieuwe training</button></section></main><script id="builtin" type="application/json">{
+  "schemaVersion": "1.0",
+  "id": "demo-algemene-kennis",
+  "subject": "Demo",
+  "title": "Algemene kennis",
+  "language": "nl-BE",
+  "chapters": [
+    {
+      "id": "demo",
+      "title": "Gemengde vragen",
+      "questions": [
+        {
+          "id": "DEMO-Q01",
+          "type": "multipleChoice",
+          "question": "Wat is de hoofdstad van Frankrijk?",
+          "correctAnswer": 1,
+          "explanation": "Parijs is de hoofdstad van Frankrijk.",
+          "difficulty": 1,
+          "priority": "medium",
+          "tags": [
+            "begrippen"
+          ],
+          "options": [
+            "Lyon",
+            "Parijs",
+            "Marseille"
+          ]
+        },
+        {
+          "id": "DEMO-Q02",
+          "type": "trueFalse",
+          "question": "De aarde draait rond de zon.",
+          "correctAnswer": true,
+          "explanation": "De aarde maakt jaarlijks een omloop rond de zon.",
+          "difficulty": 1,
+          "priority": "medium",
+          "tags": []
+        },
+        {
+          "id": "DEMO-Q03",
+          "type": "numeric",
+          "question": "Hoeveel meter is 2,5 kilometer?",
+          "correctAnswer": 2500,
+          "explanation": "Vermenigvuldig met 1000.",
+          "difficulty": 1,
+          "priority": "medium",
+          "tags": [],
+          "unit": "m"
+        },
+        {
+          "id": "DEMO-Q04",
+          "type": "fill",
+          "question": "Welke planeet staat het dichtst bij de zon?",
+          "correctAnswer": [
+            "Mercurius"
+          ],
+          "explanation": "Mercurius is de binnenste planeet.",
+          "difficulty": 1,
+          "priority": "medium",
+          "tags": [
+            "begrippen"
+          ]
+        },
+        {
+          "id": "DEMO-Q05",
+          "type": "multipleSelect",
+          "question": "Welke dieren zijn zoogdieren?",
+          "correctAnswer": [
+            0,
+            2
+          ],
+          "explanation": "Een dolfijn en een vleermuis zijn zoogdieren.",
+          "difficulty": 1,
+          "priority": "medium",
+          "tags": [],
+          "options": [
+            "Dolfijn",
+            "Kikker",
+            "Vleermuis",
+            "Krokodil"
+          ]
+        },
+        {
+          "id": "DEMO-Q06",
+          "type": "ordering",
+          "question": "Plaats de historische periodes van oud naar recent.",
+          "correctAnswer": [
+            "Oudheid",
+            "Middeleeuwen",
+            "Nieuwe tijd"
+          ],
+          "explanation": "De oudheid komt voor de middeleeuwen.",
+          "difficulty": 2,
+          "priority": "medium",
+          "tags": []
+        },
+        {
+          "id": "DEMO-Q07",
+          "type": "matching",
+          "question": "Verbind de grootheid met haar eenheid.",
+          "correctAnswer": {
+            "Massa": "kilogram",
+            "Tijd": "seconde",
+            "Lengte": "meter"
+          },
+          "explanation": "Dit zijn de SI-basiseenheden.",
+          "difficulty": 2,
+          "priority": "medium",
+          "tags": [
+            "begrippen"
+          ]
+        },
+        {
+          "id": "DEMO-Q08",
+          "type": "open",
+          "question": "Waarom hebben planten licht nodig?",
+          "correctAnswer": "Voor fotosynthese, waarbij planten suikers vormen met behulp van lichtenergie.",
+          "explanation": "Licht levert energie voor fotosynthese.",
+          "difficulty": 2,
+          "priority": "medium",
+          "tags": []
+        },
+        {
+          "id": "DEMO-Q09",
+          "type": "numeric",
+          "question": "Bereken 15% van 200.",
+          "correctAnswer": 30,
+          "explanation": "200 × 0,15 = 30.",
+          "difficulty": 2,
+          "priority": "medium",
+          "tags": []
+        },
+        {
+          "id": "DEMO-Q10",
+          "type": "multipleChoice",
+          "question": "In welke eeuw valt het jaar 1789?",
+          "correctAnswer": 2,
+          "explanation": "De 18e eeuw loopt van 1701 tot 1800.",
+          "difficulty": 2,
+          "priority": "medium",
+          "tags": [],
+          "options": [
+            "16e eeuw",
+            "17e eeuw",
+            "18e eeuw",
+            "19e eeuw"
+          ]
+        }
+      ]
+    }
+  ]
+}</script><script>
+'use strict';const $=id=>document.getElementById(id), el=(tag,txt)=>{let x=document.createElement(tag);if(txt!==undefined)x.textContent=txt;return x}, shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}, norm=s=>String(s).trim().toLowerCase().normalize('NFC').replace(/[.!?]$/,'');let data,all,history={},queue=[],pos=0,results=[],readAnswer,locked=false,exam=false,review=false;const types=['multipleChoice','multipleSelect','trueFalse','open','fill','numeric','ordering','matching','imageLabel'];
+function validate(d){if(!d||d.schemaVersion!=='1.0'||!d.id||!d.title||!d.subject||!Array.isArray(d.chapters)||!d.chapters.length)throw Error('Ongeldig cursusformaat (schema 1.0 vereist).');let ids=new Set(),cs=new Set();for(let c of d.chapters){if(!c.id||cs.has(c.id)||!c.title||!Array.isArray(c.questions))throw Error('Ongeldig hoofdstuk');cs.add(c.id);for(let q of c.questions){let a=q.correctAnswer,o=q.options;let idx=x=>Number.isInteger(x)&&x>=0&&x<o.length;let ok=q.id&&!ids.has(q.id)&&types.includes(q.type)&&typeof q.question==='string'&&typeof q.explanation==='string'&&[1,2,3].includes(q.difficulty)&&['high','medium','low'].includes(q.priority);switch(q.type){case'multipleChoice':ok=ok&&Array.isArray(o)&&o.length>=2&&o.every(x=>typeof x==='string')&&idx(a);break;case'multipleSelect':ok=ok&&Array.isArray(o)&&o.length>=2&&Array.isArray(a)&&a.length>0&&a.every(idx)&&new Set(a).size===a.length;break;case'trueFalse':ok=ok&&typeof a==='boolean';break;case'numeric':ok=ok&&Number.isFinite(a)&&(q.tolerance===undefined||Number.isFinite(q.tolerance)&&q.tolerance>=0);break;case'ordering':case'fill':case'imageLabel':ok=ok&&Array.isArray(a)&&a.length>0&&a.every(x=>typeof x==='string');break;case'open':ok=ok&&typeof a==='string';break;case'matching':ok=ok&&a&&typeof a==='object'&&!Array.isArray(a)&&Object.keys(a).length>0&&Object.values(a).every(x=>typeof x==='string');break}if(q.type==='imageLabel')ok=ok&&typeof q.image==='string';if(!ok)throw Error('Ongeldige vraag: '+q.id);ids.add(q.id)}}if(!ids.size)throw Error('Geen vragen gevonden');}
+function save(){try{localStorage.setItem('leerstof:'+data.id,JSON.stringify(history))}catch(e){$('error').textContent='Lokale opslag niet beschikbaar; voortgang blijft alleen in deze sessie.'}}
+function load(d){validate(d);data=d;all=d.chapters.flatMap(c=>c.questions.map(q=>({...q,chapter:c.id,chapterTitle:c.title})));try{history=JSON.parse(localStorage.getItem('leerstof:'+d.id)||'{}')||{}}catch(e){history={}}$('course').textContent=d.subject+' · '+d.title+' ('+all.length+' vragen)';$('chapter').replaceChildren(new Option('Alle hoofdstukken','all'),...d.chapters.map(c=>new Option(c.title,c.id)));stats();}
+function stats(){let root=$('stats');root.replaceChildren(el('h3','Studievoortgang'));for(let c of data.chapters){let qs=all.filter(q=>q.chapter===c.id),n=qs.filter(q=>history[q.id]?.last===true).length;let line=el('p',c.title+' — '+n+'/'+qs.length+' laatst correct');let bar=el('progress');bar.max=qs.length||1;bar.value=n;root.append(line,bar)}}
+function screen(id){for(let x of ['setup','quiz','finish'])$(x).hidden=x!==id}function begin(qs){queue=qs;pos=0;results=[];review=false;screen('quiz');render()}
+$('start').onclick=()=>{let m=$('mode').value;exam=m==='exam';let qs=all.filter(q=>($('chapter').value==='all'||q.chapter===$('chapter').value)&&($('difficulty').value==='all'||q.difficulty===$('difficulty').value)&&($('priority').value==='all'||q.priority===$('priority').value));if(m==='wrong')qs=qs.filter(q=>history[q.id]?.last===false);if(m==='terms')qs=qs.filter(q=>q.tags?.includes('begrippen'));if(m==='daily')qs=qs.filter(q=>!history[q.id]||history[q.id].due<=Date.now());qs=shuffle(qs);if(m==='adaptive')qs.sort((a,b)=>(history[a.id]?.last===false?0:history[a.id]?2:1)-(history[b.id]?.last===false?0:history[b.id]?2:1));if(!qs.length){$('error').textContent='Geen vragen voor deze selectie.';return}$('error').textContent='';begin(qs.slice(0,Number($('count').value)))};
+function render(){locked=false;let q=queue[pos],a=q.correctAnswer,root=$('answer');$('counter').textContent=`Vraag ${pos+1} van ${queue.length}`;$('progress').max=queue.length;$('progress').value=pos;$('meta').textContent=q.chapterTitle+' · '+({high:'✓ Belangrijk',medium:'● Gemiddeld',low:'× Aanvullend'}[q.priority])+' · Niveau '+q.difficulty;$('question').textContent=q.question;root.replaceChildren();$('picture').replaceChildren();$('feedback').replaceChildren();$('check').hidden=false;$('next').hidden=true;$('check').textContent=exam?'Antwoord opslaan':'Controleer antwoord';if(q.image&&/^(https:\/\/|data:image\/(png|jpeg|webp);base64,)/i.test(q.image)){let im=el('img');im.src=q.image;im.alt=q.imageAlt||'Afbeelding bij de vraag';$('picture').append(im)}
+if(['multipleChoice','multipleSelect','trueFalse'].includes(q.type)){let opts=q.type==='trueFalse'?['Juist','Fout']:q.options;for(let i of shuffle(opts.map((_,i)=>i))){let l=el('label');l.className='choice';let x=el('input');x.type=q.type==='multipleSelect'?'checkbox':'radio';x.name='option';x.value=i;l.append(x,document.createTextNode(opts[i]));root.append(l)}readAnswer=()=>{let v=[...root.querySelectorAll('input:checked')].map(x=>Number(x.value));return v.length?q.type==='multipleSelect'?v:q.type==='trueFalse'?v[0]===0:v[0]:undefined}}
+else if(q.type==='ordering'){let selected=[],pool=shuffle(a),draw=()=>{root.replaceChildren(el('p',selected.map((x,i)=>`${i+1}. ${x}`).join(' → ')||'Klik in de juiste volgorde'));for(let x of pool){let b=el('button',x);b.className='secondary';b.onclick=()=>{selected.push(x);pool.splice(pool.indexOf(x),1);draw()};root.append(b)}let b=el('button','Wis volgorde');b.className='secondary';b.onclick=()=>{selected=[];pool=shuffle(a);draw()};root.append(b)};draw();readAnswer=()=>selected.length===a.length?[...selected]:undefined}
+else if(q.type==='matching'){let entries=Object.entries(a),opts=shuffle([...new Set(Object.values(a))]);for(let [k] of entries){let l=el('label',k+' '),s=el('select');s.append(new Option('Kies…',''),...opts.map(x=>new Option(x,x)));l.append(s);root.append(l)}readAnswer=()=>{let v=[...root.querySelectorAll('select')].map(x=>x.value);return v.every(Boolean)?Object.fromEntries(entries.map(([k],i)=>[k,v[i]])):undefined}}
+else{let x=el(q.type==='open'?'textarea':'input');if(q.type==='open')x.rows=4;else x.type='text';x.placeholder=q.unit?'Antwoord in '+q.unit:'Schrijf je antwoord';root.append(x);readAnswer=()=>x.value.trim()||undefined}}
+function grade(q,v){let a=q.correctAnswer;switch(q.type){case'open':return null;case'numeric':return /^[-+]?\d+(?:[.,]\d+)?$/.test(v)&&Math.abs(Number(v.replace(',','.'))-a)<=(q.tolerance??0)+1e-10;case'fill':case'imageLabel':return a.some(x=>norm(x)===norm(v));case'ordering':return JSON.stringify(a)===JSON.stringify(v);case'multipleSelect':return a.length===v.length&&a.every(x=>v.includes(x));case'matching':return Object.keys(a).every(k=>a[k]===v[k]);default:return a===v}}
+function model(q){let a=q.correctAnswer;return q.type==='multipleChoice'?q.options[a]:q.type==='multipleSelect'?a.map(i=>q.options[i]).join(', '):q.type==='trueFalse'?(a?'Juist':'Fout'):q.type==='matching'?Object.entries(a).map(([k,v])=>k+' → '+v).join('; '):Array.isArray(a)?a.join(q.type==='ordering'?' → ':' / '):String(a)+(q.unit?' '+q.unit:'')}
+function persist(r){let old=history[r.q.id]||{},streak=r.ok?(old.streak||0)+1:0;history[r.q.id]={last:r.ok,streak,attempts:(old.attempts||0)+1,due:Date.now()+(r.ok?Math.min(30,2**(streak-1)):0)*86400000};save()}
+function feedback(r,root){let box=el('div');box.className='feedback';let status=el('strong',r.ok===null?'Zelf beoordelen':r.ok?'✓ Correct':'✗ Niet correct');status.className=r.ok===null?'':r.ok?'good':'bad';box.append(status,el('p','Modelantwoord: '+model(r.q)),el('p',r.q.explanation));if(r.q.source?.page)box.append(el('small','Bron: samenvatting p. '+r.q.source.page));root.append(box);if(r.ok===null){for(let ok of [true,false]){let b=el('button',ok?'Mijn antwoord klopt':'Nog oefenen');b.onclick=()=>{r.ok=ok;persist(r);if(exam)showReport();else{$('feedback').replaceChildren();feedback(r,$('feedback'));$('next').hidden=false}};box.append(b)}}}
+$('check').onclick=()=>{if(locked)return;let v=readAnswer();if(v===undefined){$('feedback').textContent='Vul eerst je antwoord in.';return}locked=true;let q=queue[pos],r={q,v,ok:grade(q,v)};results.push(r);if(r.ok!==null)persist(r);$('answer').querySelectorAll('input,button,select,textarea').forEach(x=>x.disabled=true);$('check').hidden=true;$('feedback').replaceChildren();if(!exam)feedback(r,$('feedback'));$('next').hidden=!exam&&r.ok===null;$('next').textContent=pos===queue.length-1?'Bekijk resultaat':'Volgende vraag'};
+$('next').onclick=()=>{if(++pos===queue.length){screen('finish');showReport()}else render()};function showReport(){let root=$('report');root.replaceChildren();let n=results.filter(r=>r.ok===true).length,pending=results.filter(r=>r.ok===null).length;root.append(el('h3',`${n}/${results.length} correct · ${Math.round(n/results.length*100)}%`));if(pending)root.append(el('p',pending+' open vragen nog zelf beoordelen.'));for(let r of results){let div=el('div');div.append(el('h4',r.q.question),el('p','Jouw antwoord: '+(r.q.type==='multipleChoice'?r.q.options[r.v]:r.q.type==='multipleSelect'?r.v.map(i=>r.q.options[i]).join(', '):r.q.type==='trueFalse'?(r.v?'Juist':'Fout'):typeof r.v==='object'?JSON.stringify(r.v):r.v)));feedback(r,div);root.append(div)}$('retry').disabled=!!pending||!results.some(r=>r.ok===false)}
+$('retry').onclick=()=>{exam=false;begin(results.filter(r=>r.ok===false).map(r=>r.q))};$('home').onclick=$('quit').onclick=()=>{stats();screen('setup')};$('reset').onclick=()=>{if(confirm('Voortgang van deze cursus wissen?')){history={};save();stats()}};$('file').onchange=async e=>{try{load(JSON.parse(await e.target.files[0].text()));$('error').textContent=''}catch(err){$('error').textContent=err.message}e.target.value=''};load(JSON.parse($('builtin').textContent));
+</script></html>
