@@ -12,4 +12,7 @@ Upload de cursus en quiz.schema.json. Genereer een downloadbaar JSON-bestand vol
 - matching: object met links als sleutels en rechts als waarden.
 - imageLabel: array van geaccepteerde teksten; image is een HTTPS-URL of data:image/png;base64,... (ook jpeg/webp). Gebruik bij voorkeur ingebedde afbeeldingen voor offline gebruik.
 
-Gebruik tags: ["begrippen"] voor de begrippentrainer. Bronpagina verwijst naar de opgegeven bron. Zie examples/kosmografie.json voor voorbeelden.
+Gebruik tags: ["begrippen"] voor de begrippentrainer. Bronpagina verwijst naar de opgegeven bron. Zie examples/demo.json voor een klein voorbeeld en examples/kosmografie.json voor een volledige cursus.
+
+## Bronverwijzingen
+Gebruik `source.coursePage` voor het gedrukte paginanummer van de oorspronkelijke cursus en `source.page` voor de pagina van het gebruikte bronbestand (bijvoorbeeld de samenvatting). Gebruik `source.section` voor de paragraaf of titel indien nuttig. Laat een onbekend paginanummer weg; verzin nooit een nummer. Bij foto’s geldt het gedrukte paginanummer, niet de uploadvolgorde.

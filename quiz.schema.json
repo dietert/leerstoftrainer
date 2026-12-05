@@ -126,6 +126,10 @@
                     "section": {
                       "type": "string",
                       "minLength": 1
+                    },
+                    "coursePage": {
+                      "type": "integer",
+                      "minimum": 1
                     }
                   }
                 },
