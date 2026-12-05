@@ -1,0 +1,2250 @@
+<!doctype html><html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Leerstoftrainer</title><style>
+*{box-sizing:border-box}body{font:16px system-ui;background:#f1f5f9;color:#17283c;margin:0}main{max-width:850px;margin:auto;padding:24px}header{margin-bottom:24px}h1{margin:0;color:#123e65}h2{font-size:23px}small,.muted{color:#53677b}section{background:white;border:1px solid #dce5ed;border-radius:16px;padding:24px;margin:16px 0}button,input,select,textarea{font:inherit}button{background:#175b85;color:white;border:0;border-radius:8px;padding:12px 18px;cursor:pointer;margin:4px 4px 4px 0}button.secondary{background:#e8eff5;color:#173c58}button:disabled{opacity:.45;cursor:default}input,select,textarea{padding:10px;border:1px solid #b8c8d6;border-radius:7px;max-width:100%}textarea{width:100%}label{display:block;margin:10px 0}.choice{padding:12px;border:1px solid #dce5ed;border-radius:8px;display:flex;gap:12px;align-items:center}.choice input{flex-shrink:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.grid select{width:100%}progress{width:100%;accent-color:#175b85} .good{color:#167448}.bad{color:#b52e35}.feedback{background:#f1f5f9;padding:16px;border-radius:8px;margin:12px 0}img{max-width:100%;max-height:400px} [hidden]{display:none!important} @media(max-width:500px){main{padding:12px}section{padding:16px}}
+</style><main><header><small>STUDIEPLATFORM · V1.0</small><h1>Leerstoftrainer</h1><p class="muted">Leer actief. Herhaal je fouten. Bouw kennis op.</p></header><section id="setup"><h2 id="course"></h2><label>Importeer een cursus (JSON) <input id="file" type="file" accept=".json,application/json"></label><div id="error" role="alert" class="bad"></div><div class="grid"><label>Hoofdstuk<select id="chapter"></select></label><label>Studiemodus<select id="mode"><option value="learn">Oefenen</option><option value="exam">Examen</option><option value="wrong">Fouten trainen</option><option value="adaptive">Adaptief</option><option value="terms">Begrippentrainer</option><option value="daily">Dagelijkse herhaling</option></select></label><label>Aantal vragen<select id="count"><option>10</option><option selected>20</option><option>30</option><option value="99999">Alle</option></select></label><label>Moeilijkheid<select id="difficulty"><option value="all">Alle</option><option value="1">Basis</option><option value="2">Inzicht</option><option value="3">Toepassing</option></select></label><label>Prioriteit<select id="priority"><option value="all">Alle</option><option value="high">✓ Belangrijk</option><option value="medium">● Gemiddeld</option><option value="low">× Aanvullend</option></select></label></div><button id="start">Start training</button><div id="stats"></div><button class="secondary" id="reset">Wis voortgang</button></section><section id="quiz" hidden><button class="secondary" id="quit">← Instellingen</button><p id="counter"></p><progress id="progress"></progress><small id="meta"></small><h2 id="question"></h2><div id="picture"></div><div id="answer"></div><div id="feedback" aria-live="polite"></div><button id="check">Controleer</button><button id="next" hidden>Volgende</button></section><section id="finish" hidden><h2>Resultaat</h2><div id="report"></div><button id="retry">Herhaal fouten</button><button class="secondary" id="home">Nieuwe training</button></section></main><script id="builtin" type="application/json">{
+  "schemaVersion": "1.0",
+  "id": "aardrijkskunde-kosmografie",
+  "subject": "Aardrijkskunde",
+  "title": "Kosmografie",
+  "language": "nl-BE",
+  "sourceTitle": "Kosmografie_samenvatting_volledig.pdf",
+  "chapters": [
+    {
+      "id": "H1",
+      "title": "De aardrotatie",
+      "questions": [
+        {
+          "type": "multipleChoice",
+          "question": "Wat betekent aardrotatie?",
+          "options": [
+            "Aan de polen afgeplat en aan de evenaar breder",
+            "Van west naar oost",
+            "Draaiing van de aarde rond haar eigen as",
+            "Van oost naar west"
+          ],
+          "correctAnswer": 2,
+          "explanation": "Draaiing van de aarde rond haar eigen as",
+          "source": {
+            "page": 1
+          },
+          "difficulty": 1,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H1-Q001"
+        },
+        {
+          "type": "open",
+          "question": "Leg het begrip aardrotatie uit in je eigen woorden.",
+          "correctAnswer": "Draaiing van de aarde rond haar eigen as",
+          "explanation": "Draaiing van de aarde rond haar eigen as",
+          "source": {
+            "page": 1
+          },
+          "difficulty": 2,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H1-Q002"
+        },
+        {
+          "type": "multipleChoice",
+          "question": "Wat betekent rotatiezin?",
+          "options": [
+            "Van oost naar west",
+            "Grootste zonshoogte tijdens een dag",
+            "Van west naar oost",
+            "24 uur"
+          ],
+          "correctAnswer": 2,
+          "explanation": "Van west naar oost",
+          "source": {
+            "page": 1
+          },
+          "difficulty": 1,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H1-Q003"
+        },
+        {
+          "type": "multipleChoice",
+          "question": "Wat betekent sterrenrotatie?",
+          "options": [
+            "24 uur",
+            "0° lengte",
+            "0° breedte",
+            "23 uur 56 minuten 4 seconden"
+          ],
+          "correctAnswer": 3,
+          "explanation": "23 uur 56 minuten 4 seconden",
+          "source": {
+            "page": 1
+          },
+          "difficulty": 1,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H1-Q004"
+        },
+        {
+          "type": "multipleChoice",
+          "question": "Wat betekent gemiddelde zonnedag?",
+          "options": [
+            "24 uur",
+            "Grootste zonshoogte tijdens een dag",
+            "Horizontaal vlak door de waarnemer",
+            "0° lengte"
+          ],
+          "correctAnswer": 0,
+          "explanation": "24 uur",
+          "source": {
+            "page": 1
+          },
+          "difficulty": 1,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H1-Q005"
+        },
+        {
+          "type": "multipleChoice",
+          "question": "Wat betekent schijnbeweging zon?",
+          "options": [
+            "Horizontaal vlak door de waarnemer",
+            "Van oost naar west",
+            "Draaiing van de aarde rond haar eigen as",
+            "Lijn van noordpool naar zuidpool"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Van oost naar west",
+          "source": {
+            "page": 1
+          },
+          "difficulty": 1,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H1-Q006"
+        },
+        {
+          "type": "multipleChoice",
+          "question": "Wat betekent parallel?",
+          "options": [
+            "Tijd gebaseerd op de zonnestand",
+            "24 uur",
+            "0° breedte",
+            "Lijn evenwijdig met de evenaar"
+          ],
+          "correctAnswer": 3,
+          "explanation": "Lijn evenwijdig met de evenaar",
+          "source": {
+            "page": 1
+          },
+          "difficulty": 1,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H1-Q007"
+        },
+        {
+          "type": "multipleChoice",
+          "question": "Wat betekent meridiaan?",
+          "options": [
+            "Aan de polen afgeplat en aan de evenaar breder",
+            "Theoretische tijd per gordel van 15°",
+            "Schijnbare dagelijkse baan van een hemellichaam",
+            "Lijn van noordpool naar zuidpool"
+          ],
+          "correctAnswer": 3,
+          "explanation": "Lijn van noordpool naar zuidpool",
+          "source": {
+            "page": 1
+          },
+          "difficulty": 1,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H1-Q008"
+        },
+        {
+          "type": "multipleChoice",
+          "question": "Wat betekent evenaar?",
+          "options": [
+            "Officieel gebruikte tijd",
+            "Grootste zonshoogte tijdens een dag",
+            "24 uur",
+            "0° breedte"
+          ],
+          "correctAnswer": 3,
+          "explanation": "0° breedte",
+          "source": {
+            "page": 1
+          },
+          "difficulty": 1,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H1-Q009"
+        },
+        {
+          "type": "multipleChoice",
+          "question": "Wat betekent greenwich?",
+          "options": [
+            "Schijnbare dagelijkse baan van een hemellichaam",
+            "Theoretische tijd per gordel van 15°",
+            "Lijn van noordpool naar zuidpool",
+            "0° lengte"
+          ],
+          "correctAnswer": 3,
+          "explanation": "0° lengte",
+          "source": {
+            "page": 1
+          },
+          "difficulty": 1,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H1-Q010"
+        },
+        {
+          "type": "multipleChoice",
+          "question": "Wat betekent afplatting aarde?",
+          "options": [
+            "0° breedte",
+            "23 uur 56 minuten 4 seconden",
+            "Afbuiging van bewegende lucht en water door aardrotatie",
+            "Aan de polen afgeplat en aan de evenaar breder"
+          ],
+          "correctAnswer": 3,
+          "explanation": "Aan de polen afgeplat en aan de evenaar breder",
+          "source": {
+            "page": 1
+          },
+          "difficulty": 1,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H1-Q011"
+        },
+        {
+          "type": "open",
+          "question": "Leg het begrip afplatting aarde uit in je eigen woorden.",
+          "correctAnswer": "Aan de polen afgeplat en aan de evenaar breder",
+          "explanation": "Aan de polen afgeplat en aan de evenaar breder",
+          "source": {
+            "page": 1
+          },
+          "difficulty": 2,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H1-Q012"
+        },
+        {
+          "type": "multipleChoice",
+          "question": "Wat betekent corioliseffect?",
+          "options": [
+            "Lijn evenwijdig met de evenaar",
+            "Afbuiging van bewegende lucht en water door aardrotatie",
+            "Punt recht boven de waarnemer",
+            "Theoretische tijd per gordel van 15°"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Afbuiging van bewegende lucht en water door aardrotatie",
+          "source": {
+            "page": 1
+          },
+          "difficulty": 1,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H1-Q013"
+        },
+        {
+          "type": "open",
+          "question": "Leg het begrip corioliseffect uit in je eigen woorden.",
+          "correctAnswer": "Afbuiging van bewegende lucht en water door aardrotatie",
+          "explanation": "Afbuiging van bewegende lucht en water door aardrotatie",
+          "source": {
+            "page": 1
+          },
+          "difficulty": 2,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H1-Q014"
+        },
+        {
+          "type": "multipleChoice",
+          "question": "Wat betekent zonnetijd?",
+          "options": [
+            "23 uur 56 minuten 4 seconden",
+            "Lijn evenwijdig met de evenaar",
+            "Tijd gebaseerd op de zonnestand",
+            "0° lengte"
+          ],
+          "correctAnswer": 2,
+          "explanation": "Tijd gebaseerd op de zonnestand",
+          "source": {
+            "page": 2
+          },
+          "difficulty": 1,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H1-Q015"
+        },
+        {
+          "type": "open",
+          "question": "Leg het begrip zonnetijd uit in je eigen woorden.",
+          "correctAnswer": "Tijd gebaseerd op de zonnestand",
+          "explanation": "Tijd gebaseerd op de zonnestand",
+          "source": {
+            "page": 2
+          },
+          "difficulty": 2,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H1-Q016"
+        },
+        {
+          "type": "multipleChoice",
+          "question": "Wat betekent zonetijd?",
+          "options": [
+            "Theoretische tijd per gordel van 15°",
+            "Grootste zonshoogte tijdens een dag",
+            "0° lengte",
+            "Officieel gebruikte tijd"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Theoretische tijd per gordel van 15°",
+          "source": {
+            "page": 2
+          },
+          "difficulty": 1,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H1-Q017"
+        },
+        {
+          "type": "open",
+          "question": "Leg het begrip zonetijd uit in je eigen woorden.",
+          "correctAnswer": "Theoretische tijd per gordel van 15°",
+          "explanation": "Theoretische tijd per gordel van 15°",
+          "source": {
+            "page": 2
+          },
+          "difficulty": 2,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H1-Q018"
+        },
+        {
+          "type": "multipleChoice",
+          "question": "Wat betekent horlogetijd?",
+          "options": [
+            "Officieel gebruikte tijd",
+            "Schijnbare dagelijkse baan van een hemellichaam",
+            "Van west naar oost",
+            "0° breedte"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Officieel gebruikte tijd",
+          "source": {
+            "page": 2
+          },
+          "difficulty": 1,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H1-Q019"
+        },
+        {
+          "type": "open",
+          "question": "Leg het begrip horlogetijd uit in je eigen woorden.",
+          "correctAnswer": "Officieel gebruikte tijd",
+          "explanation": "Officieel gebruikte tijd",
+          "source": {
+            "page": 2
+          },
+          "difficulty": 2,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H1-Q020"
+        },
+        {
+          "type": "multipleChoice",
+          "question": "Wat betekent horizonvlak?",
+          "options": [
+            "Horizontaal vlak door de waarnemer",
+            "Afbuiging van bewegende lucht en water door aardrotatie",
+            "Lijn van noordpool naar zuidpool",
+            "23 uur 56 minuten 4 seconden"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Horizontaal vlak door de waarnemer",
+          "source": {
+            "page": 3
+          },
+          "difficulty": 1,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H1-Q021"
+        },
+        {
+          "type": "open",
+          "question": "Leg het begrip horizonvlak uit in je eigen woorden.",
+          "correctAnswer": "Horizontaal vlak door de waarnemer",
+          "explanation": "Horizontaal vlak door de waarnemer",
+          "source": {
+            "page": 3
+          },
+          "difficulty": 2,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H1-Q022"
+        },
+        {
+          "type": "multipleChoice",
+          "question": "Wat betekent zenit?",
+          "options": [
+            "Theoretische tijd per gordel van 15°",
+            "Van oost naar west",
+            "Punt recht boven de waarnemer",
+            "Horizontaal vlak door de waarnemer"
+          ],
+          "correctAnswer": 2,
+          "explanation": "Punt recht boven de waarnemer",
+          "source": {
+            "page": 3
+          },
+          "difficulty": 1,
+          "priority": "medium",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H1-Q023"
+        },
+        {
+          "type": "multipleChoice",
+          "question": "Wat betekent nadir?",
+          "options": [
+            "Punt recht onder de waarnemer",
+            "Grootste zonshoogte tijdens een dag",
+            "Schijnbare dagelijkse baan van een hemellichaam",
+            "0° lengte"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Punt recht onder de waarnemer",
+          "source": {
+            "page": 3
+          },
+          "difficulty": 1,
+          "priority": "medium",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H1-Q024"
+        },
+        {
+          "type": "multipleChoice",
+          "question": "Wat betekent zonshoogte?",
+          "options": [
+            "Tijd gebaseerd op de zonnestand",
+            "0° breedte",
+            "Hoek tussen zonrichting en horizonvlak",
+            "Van oost naar west"
+          ],
+          "correctAnswer": 2,
+          "explanation": "Hoek tussen zonrichting en horizonvlak",
+          "source": {
+            "page": 3
+          },
+          "difficulty": 1,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H1-Q025"
+        },
+        {
+          "type": "open",
+          "question": "Leg het begrip zonshoogte uit in je eigen woorden.",
+          "correctAnswer": "Hoek tussen zonrichting en horizonvlak",
+          "explanation": "Hoek tussen zonrichting en horizonvlak",
+          "source": {
+            "page": 3
+          },
+          "difficulty": 2,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H1-Q026"
+        },
+        {
+          "type": "multipleChoice",
+          "question": "Wat betekent culminatiehoogte?",
+          "options": [
+            "24 uur",
+            "Grootste zonshoogte tijdens een dag",
+            "Van oost naar west",
+            "Lijn evenwijdig met de evenaar"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Grootste zonshoogte tijdens een dag",
+          "source": {
+            "page": 3
+          },
+          "difficulty": 1,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H1-Q027"
+        },
+        {
+          "type": "open",
+          "question": "Leg het begrip culminatiehoogte uit in je eigen woorden.",
+          "correctAnswer": "Grootste zonshoogte tijdens een dag",
+          "explanation": "Grootste zonshoogte tijdens een dag",
+          "source": {
+            "page": 3
+          },
+          "difficulty": 2,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H1-Q028"
+        },
+        {
+          "type": "multipleChoice",
+          "question": "Wat betekent poolshoogte?",
+          "options": [
+            "Theoretische tijd per gordel van 15°",
+            "Hoek tussen noordelijke horizon en Poolster",
+            "Horizontaal vlak door de waarnemer",
+            "Schijnbare dagelijkse baan van een hemellichaam"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Hoek tussen noordelijke horizon en Poolster",
+          "source": {
+            "page": 3
+          },
+          "difficulty": 1,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H1-Q029"
+        },
+        {
+          "type": "multipleChoice",
+          "question": "Wat betekent dagboog?",
+          "options": [
+            "0° lengte",
+            "24 uur",
+            "Schijnbare dagelijkse baan van een hemellichaam",
+            "Hoek tussen zonrichting en horizonvlak"
+          ],
+          "correctAnswer": 2,
+          "explanation": "Schijnbare dagelijkse baan van een hemellichaam",
+          "source": {
+            "page": 3
+          },
+          "difficulty": 1,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H1-Q030"
+        },
+        {
+          "type": "trueFalse",
+          "question": "De zon verlicht steeds ongeveer de helft van de aarde.",
+          "correctAnswer": true,
+          "explanation": "Door rotatie wisselen dag en nacht elkaar af.",
+          "source": {
+            "page": 1
+          },
+          "difficulty": 2,
+          "priority": "high",
+          "tags": [],
+          "id": "H1-Q031"
+        },
+        {
+          "type": "trueFalse",
+          "question": "Naar het oosten is de zonnetijd vroeger.",
+          "correctAnswer": false,
+          "explanation": "Naar het oosten is het later.",
+          "source": {
+            "page": 2
+          },
+          "difficulty": 2,
+          "priority": "high",
+          "tags": [],
+          "id": "H1-Q032"
+        },
+        {
+          "type": "trueFalse",
+          "question": "België gebruikt in de winter GMT.",
+          "correctAnswer": false,
+          "explanation": "België gebruikt MET, UTC+1.",
+          "source": {
+            "page": 2
+          },
+          "difficulty": 2,
+          "priority": "high",
+          "tags": [],
+          "id": "H1-Q033"
+        },
+        {
+          "type": "trueFalse",
+          "question": "De aarde is een perfecte bol.",
+          "correctAnswer": false,
+          "explanation": "De polen zijn afgeplat.",
+          "source": {
+            "page": 1
+          },
+          "difficulty": 2,
+          "priority": "high",
+          "tags": [],
+          "id": "H1-Q034"
+        },
+        {
+          "type": "numeric",
+          "question": "Hoeveel minuten zonnetijdverschil komt overeen met 34,5°?",
+          "correctAnswer": 138,
+          "explanation": "34,5 × 4 = 138.",
+          "source": {
+            "page": 2
+          },
+          "difficulty": 3,
+          "priority": "high",
+          "tags": [],
+          "unit": "min",
+          "tolerance": 0.01,
+          "id": "H1-Q035"
+        },
+        {
+          "type": "numeric",
+          "question": "Hoeveel minuten tijdsverschil geeft 83°?",
+          "correctAnswer": 332,
+          "explanation": "83 × 4 = 332.",
+          "source": {
+            "page": 2
+          },
+          "difficulty": 3,
+          "priority": "high",
+          "tags": [],
+          "unit": "min",
+          "tolerance": 0.01,
+          "id": "H1-Q036"
+        },
+        {
+          "type": "numeric",
+          "question": "Hoeveel graden is één theoretische tijdzone?",
+          "correctAnswer": 15,
+          "explanation": "360 / 24 = 15.",
+          "source": {
+            "page": 2
+          },
+          "difficulty": 3,
+          "priority": "high",
+          "tags": [],
+          "unit": "°",
+          "tolerance": 0.01,
+          "id": "H1-Q037"
+        },
+        {
+          "type": "numeric",
+          "question": "Hoeveel km korter is de polaire straal ongeveer?",
+          "correctAnswer": 21,
+          "explanation": "De polaire straal is 21 km korter.",
+          "source": {
+            "page": 1
+          },
+          "difficulty": 3,
+          "priority": "low",
+          "tags": [],
+          "unit": "km",
+          "tolerance": 0.01,
+          "id": "H1-Q038"
+        },
+        {
+          "type": "fill",
+          "question": "Vul in: plaatsen op dezelfde ... hebben dezelfde zonnetijd.",
+          "correctAnswer": [
+            "meridiaan",
+            "lengtelijn"
+          ],
+          "explanation": "Dezelfde lengte betekent dezelfde zonnetijd.",
+          "source": {
+            "page": 2
+          },
+          "difficulty": 2,
+          "priority": "high",
+          "tags": [],
+          "id": "H1-Q039"
+        },
+        {
+          "type": "open",
+          "question": "Waarom wisselen dag en nacht elkaar af?",
+          "correctAnswer": "De aarde roteert terwijl de zon ongeveer één helft verlicht.",
+          "explanation": "Plaatsen komen afwisselend in het lichte en donkere deel.",
+          "source": {
+            "page": 1
+          },
+          "difficulty": 3,
+          "priority": "high",
+          "tags": [],
+          "id": "H1-Q040"
+        }
+      ]
+    },
+    {
+      "id": "H2",
+      "title": "De aardrevolutie",
+      "questions": [
+        {
+          "type": "multipleChoice",
+          "question": "Wat betekent aardrevolutie?",
+          "options": [
+            "66°33′ ZB",
+            "66°33′ NB",
+            "Vlak van de aardbaan rond de zon",
+            "Beweging van de aarde rond de zon"
+          ],
+          "correctAnswer": 3,
+          "explanation": "Beweging van de aarde rond de zon",
+          "source": {
+            "page": 4
+          },
+          "difficulty": 1,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H2-Q001"
+        },
+        {
+          "type": "open",
+          "question": "Leg het begrip aardrevolutie uit in je eigen woorden.",
+          "correctAnswer": "Beweging van de aarde rond de zon",
+          "explanation": "Beweging van de aarde rond de zon",
+          "source": {
+            "page": 4
+          },
+          "difficulty": 2,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H2-Q002"
+        },
+        {
+          "type": "multipleChoice",
+          "question": "Wat betekent perihelium?",
+          "options": [
+            "Kortste dag op het noordelijk halfrond",
+            "Dag en nacht ongeveer even lang",
+            "Vlak van de aardbaan rond de zon",
+            "Kleinste afstand tot de zon"
+          ],
+          "correctAnswer": 3,
+          "explanation": "Kleinste afstand tot de zon",
+          "source": {
+            "page": 4
+          },
+          "difficulty": 1,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H2-Q003"
+        },
+        {
+          "type": "open",
+          "question": "Leg het begrip perihelium uit in je eigen woorden.",
+          "correctAnswer": "Kleinste afstand tot de zon",
+          "explanation": "Kleinste afstand tot de zon",
+          "source": {
+            "page": 4
+          },
+          "difficulty": 2,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H2-Q004"
+        },
+        {
+          "type": "multipleChoice",
+          "question": "Wat betekent aphelium?",
+          "options": [
+            "Dag en nacht ongeveer even lang",
+            "Grootste afstand tot de zon",
+            "Jaar met 366 dagen",
+            "Kortste dag op het noordelijk halfrond"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Grootste afstand tot de zon",
+          "source": {
+            "page": 4
+          },
+          "difficulty": 1,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H2-Q005"
+        },
+        {
+          "type": "open",
+          "question": "Leg het begrip aphelium uit in je eigen woorden.",
+          "correctAnswer": "Grootste afstand tot de zon",
+          "explanation": "Grootste afstand tot de zon",
+          "source": {
+            "page": 4
+          },
+          "difficulty": 2,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H2-Q006"
+        },
+        {
+          "type": "multipleChoice",
+          "question": "Wat betekent eclipticavlak?",
+          "options": [
+            "Beweging van de aarde rond de zon",
+            "Vlak van de aardbaan rond de zon",
+            "Dag en nacht ongeveer even lang",
+            "Kortste dag op het noordelijk halfrond"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Vlak van de aardbaan rond de zon",
+          "source": {
+            "page": 4
+          },
+          "difficulty": 1,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H2-Q007"
+        },
+        {
+          "type": "multipleChoice",
+          "question": "Wat betekent schrikkeljaar?",
+          "options": [
+            "23°27′ NB",
+            "23°27′ ZB",
+            "Jaar met 366 dagen",
+            "Kleinste afstand tot de zon"
+          ],
+          "correctAnswer": 2,
+          "explanation": "Jaar met 366 dagen",
+          "source": {
+            "page": 4
+          },
+          "difficulty": 1,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H2-Q008"
+        },
+        {
+          "type": "multipleChoice",
+          "question": "Wat betekent kreeftskeerkring?",
+          "options": [
+            "Langste dag op het noordelijk halfrond",
+            "Kleinste afstand tot de zon",
+            "23°27′ NB",
+            "Kortste dag op het noordelijk halfrond"
+          ],
+          "correctAnswer": 2,
+          "explanation": "23°27′ NB",
+          "source": {
+            "page": 4
+          },
+          "difficulty": 1,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H2-Q009"
+        },
+        {
+          "type": "multipleChoice",
+          "question": "Wat betekent steenbokskeerkring?",
+          "options": [
+            "23°27′ ZB",
+            "66°33′ ZB",
+            "Dag en nacht ongeveer even lang",
+            "Grootste afstand tot de zon"
+          ],
+          "correctAnswer": 0,
+          "explanation": "23°27′ ZB",
+          "source": {
+            "page": 4
+          },
+          "difficulty": 1,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H2-Q010"
+        },
+        {
+          "type": "multipleChoice",
+          "question": "Wat betekent noordpoolcirkel?",
+          "options": [
+            "66°33′ NB",
+            "Kortste dag op het noordelijk halfrond",
+            "Vlak van de aardbaan rond de zon",
+            "Dag en nacht ongeveer even lang"
+          ],
+          "correctAnswer": 0,
+          "explanation": "66°33′ NB",
+          "source": {
+            "page": 4
+          },
+          "difficulty": 1,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H2-Q011"
+        },
+        {
+          "type": "multipleChoice",
+          "question": "Wat betekent zuidpoolcirkel?",
+          "options": [
+            "66°33′ NB",
+            "Dag en nacht ongeveer even lang",
+            "Kortste dag op het noordelijk halfrond",
+            "66°33′ ZB"
+          ],
+          "correctAnswer": 3,
+          "explanation": "66°33′ ZB",
+          "source": {
+            "page": 4
+          },
+          "difficulty": 1,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H2-Q012"
+        },
+        {
+          "type": "multipleChoice",
+          "question": "Wat betekent nachtevening?",
+          "options": [
+            "Beweging van de aarde rond de zon",
+            "Dag en nacht ongeveer even lang",
+            "23°27′ NB",
+            "Kleinste afstand tot de zon"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Dag en nacht ongeveer even lang",
+          "source": {
+            "page": 5
+          },
+          "difficulty": 1,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H2-Q013"
+        },
+        {
+          "type": "multipleChoice",
+          "question": "Wat betekent zomerzonnewende?",
+          "options": [
+            "Kortste dag op het noordelijk halfrond",
+            "Kleinste afstand tot de zon",
+            "Langste dag op het noordelijk halfrond",
+            "Beweging van de aarde rond de zon"
+          ],
+          "correctAnswer": 2,
+          "explanation": "Langste dag op het noordelijk halfrond",
+          "source": {
+            "page": 5
+          },
+          "difficulty": 1,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H2-Q014"
+        },
+        {
+          "type": "multipleChoice",
+          "question": "Wat betekent winterzonnewende?",
+          "options": [
+            "Kortste dag op het noordelijk halfrond",
+            "Kleinste afstand tot de zon",
+            "66°33′ ZB",
+            "23°27′ NB"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Kortste dag op het noordelijk halfrond",
+          "source": {
+            "page": 5
+          },
+          "difficulty": 1,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H2-Q015"
+        },
+        {
+          "type": "trueFalse",
+          "question": "De afstand tot de zon veroorzaakt de seizoenen.",
+          "correctAnswer": false,
+          "explanation": "De schuine aardas en aardrevolutie veroorzaken de seizoenen.",
+          "source": {
+            "page": 4
+          },
+          "difficulty": 2,
+          "priority": "high",
+          "tags": [],
+          "id": "H2-Q016"
+        },
+        {
+          "type": "trueFalse",
+          "question": "2000 was een schrikkeljaar.",
+          "correctAnswer": true,
+          "explanation": "2000 is deelbaar door 400.",
+          "source": {
+            "page": 4
+          },
+          "difficulty": 2,
+          "priority": "high",
+          "tags": [],
+          "id": "H2-Q017"
+        },
+        {
+          "type": "trueFalse",
+          "question": "Op het zuidelijk halfrond zijn de seizoenen omgekeerd.",
+          "correctAnswer": true,
+          "explanation": "De belichting verschilt per halfrond.",
+          "source": {
+            "page": 5
+          },
+          "difficulty": 2,
+          "priority": "high",
+          "tags": [],
+          "id": "H2-Q018"
+        },
+        {
+          "type": "numeric",
+          "question": "Bereken de culminatiehoogte bij nachtevening op 51° NB.",
+          "correctAnswer": 39,
+          "explanation": "90 − 51 = 39°.",
+          "source": {
+            "page": 5
+          },
+          "difficulty": 3,
+          "priority": "high",
+          "tags": [],
+          "unit": "°",
+          "tolerance": 0.01,
+          "id": "H2-Q019"
+        },
+        {
+          "type": "numeric",
+          "question": "Bereken de culminatiehoogte op 21 juni op 51° NB in decimale graden.",
+          "correctAnswer": 62.45,
+          "explanation": "90 − 51 + 23,45 = 62,45°.",
+          "source": {
+            "page": 5
+          },
+          "difficulty": 3,
+          "priority": "high",
+          "tags": [],
+          "unit": "°",
+          "tolerance": 0.01,
+          "id": "H2-Q020"
+        },
+        {
+          "type": "numeric",
+          "question": "Bereken de culminatiehoogte op 22 december op 51° NB in decimale graden.",
+          "correctAnswer": 15.55,
+          "explanation": "90 − 51 − 23,45 = 15,55°.",
+          "source": {
+            "page": 5
+          },
+          "difficulty": 3,
+          "priority": "high",
+          "tags": [],
+          "unit": "°",
+          "tolerance": 0.01,
+          "id": "H2-Q021"
+        },
+        {
+          "type": "multipleSelect",
+          "question": "Welke factoren veroorzaken de seizoenen?",
+          "correctAnswer": [
+            0,
+            2
+          ],
+          "explanation": "Schuine aardas en aardrevolutie.",
+          "source": {
+            "page": 4
+          },
+          "difficulty": 2,
+          "priority": "high",
+          "tags": [],
+          "options": [
+            "Schuine aardas",
+            "Afstand tot de zon",
+            "Aardrevolutie",
+            "Maanfasen"
+          ],
+          "id": "H2-Q022"
+        },
+        {
+          "type": "fill",
+          "question": "Vul in: de zon staat in een ... van de ellips.",
+          "correctAnswer": [
+            "brandpunt"
+          ],
+          "explanation": "De zon ligt niet in het middelpunt.",
+          "source": {
+            "page": 4
+          },
+          "difficulty": 2,
+          "priority": "high",
+          "tags": [],
+          "id": "H2-Q023"
+        },
+        {
+          "type": "open",
+          "question": "Waarom is het in België warmer in de zomer?",
+          "correctAnswer": "De zon staat hoger en de dagen zijn langer door de schuine aardas en aardrevolutie.",
+          "explanation": "De afstand tot de zon is niet de oorzaak.",
+          "source": {
+            "page": 5
+          },
+          "difficulty": 3,
+          "priority": "high",
+          "tags": [],
+          "id": "H2-Q024"
+        }
+      ]
+    },
+    {
+      "id": "H3",
+      "title": "Het zonnestelsel",
+      "questions": [
+        {
+          "type": "multipleChoice",
+          "question": "Wat betekent kernfusie?",
+          "options": [
+            "Overblijfsel dat het aardoppervlak bereikt",
+            "Koelere donkere gebieden door magnetische velden",
+            "Waterstofkernen versmelten tot helium",
+            "Buitenste zeer hete en ijle laag"
+          ],
+          "correctAnswer": 2,
+          "explanation": "Waterstofkernen versmelten tot helium",
+          "source": {
+            "page": 6
+          },
+          "difficulty": 1,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H3-Q001"
+        },
+        {
+          "type": "open",
+          "question": "Leg het begrip kernfusie uit in je eigen woorden.",
+          "correctAnswer": "Waterstofkernen versmelten tot helium",
+          "explanation": "Waterstofkernen versmelten tot helium",
+          "source": {
+            "page": 6
+          },
+          "difficulty": 2,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H3-Q002"
+        },
+        {
+          "type": "multipleChoice",
+          "question": "Wat betekent stralingstransportlaag?",
+          "options": [
+            "IJle kleurlaag van de zon",
+            "Klein meestal rotsachtig object",
+            "Koelere donkere gebieden door magnetische velden",
+            "Energie wordt via fotonen vervoerd"
+          ],
+          "correctAnswer": 3,
+          "explanation": "Energie wordt via fotonen vervoerd",
+          "source": {
+            "page": 6
+          },
+          "difficulty": 1,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H3-Q003"
+        },
+        {
+          "type": "multipleChoice",
+          "question": "Wat betekent convectielaag?",
+          "options": [
+            "Hemellichaam dat rond een ander hemellichaam draait",
+            "Heet gas stijgt en afgekoeld gas zakt",
+            "Klein meestal rotsachtig object",
+            "Vermoedelijk bolvormige verre verzameling ijzige objecten"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Heet gas stijgt en afgekoeld gas zakt",
+          "source": {
+            "page": 6
+          },
+          "difficulty": 1,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H3-Q004"
+        },
+        {
+          "type": "multipleChoice",
+          "question": "Wat betekent fotosfeer?",
+          "options": [
+            "Zichtbare lichtgevende laag van de zon",
+            "Gemiddelde afstand aarde-zon",
+            "IJle kleurlaag van de zon",
+            "Energie wordt via fotonen vervoerd"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Zichtbare lichtgevende laag van de zon",
+          "source": {
+            "page": 6
+          },
+          "difficulty": 1,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H3-Q005"
+        },
+        {
+          "type": "multipleChoice",
+          "question": "Wat betekent chromosfeer?",
+          "options": [
+            "IJle kleurlaag van de zon",
+            "Koelere donkere gebieden door magnetische velden",
+            "Grote bogen of kolommen heet plasma",
+            "Zichtbare lichtgevende laag van de zon"
+          ],
+          "correctAnswer": 0,
+          "explanation": "IJle kleurlaag van de zon",
+          "source": {
+            "page": 6
+          },
+          "difficulty": 1,
+          "priority": "medium",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H3-Q006"
+        },
+        {
+          "type": "multipleChoice",
+          "question": "Wat betekent corona?",
+          "options": [
+            "Korrelige structuur van de fotosfeer",
+            "Buitenste zeer hete en ijle laag",
+            "IJle kleurlaag van de zon",
+            "Klein meestal rotsachtig object"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Buitenste zeer hete en ijle laag",
+          "source": {
+            "page": 6
+          },
+          "difficulty": 1,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H3-Q007"
+        },
+        {
+          "type": "multipleChoice",
+          "question": "Wat betekent granulatie?",
+          "options": [
+            "Heet gas stijgt en afgekoeld gas zakt",
+            "Object van ijs, stof en gesteente",
+            "Overblijfsel dat het aardoppervlak bereikt",
+            "Korrelige structuur van de fotosfeer"
+          ],
+          "correctAnswer": 3,
+          "explanation": "Korrelige structuur van de fotosfeer",
+          "source": {
+            "page": 6
+          },
+          "difficulty": 1,
+          "priority": "medium",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H3-Q008"
+        },
+        {
+          "type": "multipleChoice",
+          "question": "Wat betekent zonnevlekken?",
+          "options": [
+            "Koelere donkere gebieden door magnetische velden",
+            "Grote bogen of kolommen heet plasma",
+            "Heet gas stijgt en afgekoeld gas zakt",
+            "Buitenste zeer hete en ijle laag"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Koelere donkere gebieden door magnetische velden",
+          "source": {
+            "page": 6
+          },
+          "difficulty": 1,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H3-Q009"
+        },
+        {
+          "type": "multipleChoice",
+          "question": "Wat betekent protuberanzen?",
+          "options": [
+            "Bijna bolvormig object rond de zon dat zijn baanomgeving niet vrijmaakte",
+            "Grote bogen of kolommen heet plasma",
+            "Energie wordt via fotonen vervoerd",
+            "Korrelige structuur van de fotosfeer"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Grote bogen of kolommen heet plasma",
+          "source": {
+            "page": 6
+          },
+          "difficulty": 1,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H3-Q010"
+        },
+        {
+          "type": "multipleChoice",
+          "question": "Wat betekent zonnewind?",
+          "options": [
+            "Stroom geladen deeltjes uit de zon",
+            "Object van ijs, stof en gesteente",
+            "Bijna bolvormig object rond de zon dat zijn baanomgeving niet vrijmaakte",
+            "Grote bogen of kolommen heet plasma"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Stroom geladen deeltjes uit de zon",
+          "source": {
+            "page": 6
+          },
+          "difficulty": 1,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H3-Q011"
+        },
+        {
+          "type": "multipleChoice",
+          "question": "Wat betekent zonnenevel?",
+          "options": [
+            "Stroom geladen deeltjes uit de zon",
+            "Korrelige structuur van de fotosfeer",
+            "Stof- en gasnevel waaruit het zonnestelsel ontstond",
+            "IJle kleurlaag van de zon"
+          ],
+          "correctAnswer": 2,
+          "explanation": "Stof- en gasnevel waaruit het zonnestelsel ontstond",
+          "source": {
+            "page": 7
+          },
+          "difficulty": 1,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H3-Q012"
+        },
+        {
+          "type": "multipleChoice",
+          "question": "Wat betekent planetesimalen?",
+          "options": [
+            "Stof- en gasnevel waaruit het zonnestelsel ontstond",
+            "Bouwstenen van planeten",
+            "Energie wordt via fotonen vervoerd",
+            "Vermoedelijk bolvormige verre verzameling ijzige objecten"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Bouwstenen van planeten",
+          "source": {
+            "page": 7
+          },
+          "difficulty": 1,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H3-Q013"
+        },
+        {
+          "type": "multipleChoice",
+          "question": "Wat betekent natuurlijke satelliet?",
+          "options": [
+            "Heet gas stijgt en afgekoeld gas zakt",
+            "Lichtverschijnsel bij binnendringen in de dampkring",
+            "Hemellichaam dat rond een ander hemellichaam draait",
+            "Energie wordt via fotonen vervoerd"
+          ],
+          "correctAnswer": 2,
+          "explanation": "Hemellichaam dat rond een ander hemellichaam draait",
+          "source": {
+            "page": 8
+          },
+          "difficulty": 1,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H3-Q014"
+        },
+        {
+          "type": "multipleChoice",
+          "question": "Wat betekent dwergplaneet?",
+          "options": [
+            "Zichtbare lichtgevende laag van de zon",
+            "Bijna bolvormig object rond de zon dat zijn baanomgeving niet vrijmaakte",
+            "Hemellichaam dat rond een ander hemellichaam draait",
+            "Koelere donkere gebieden door magnetische velden"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Bijna bolvormig object rond de zon dat zijn baanomgeving niet vrijmaakte",
+          "source": {
+            "page": 8
+          },
+          "difficulty": 1,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H3-Q015"
+        },
+        {
+          "type": "open",
+          "question": "Leg het begrip dwergplaneet uit in je eigen woorden.",
+          "correctAnswer": "Bijna bolvormig object rond de zon dat zijn baanomgeving niet vrijmaakte",
+          "explanation": "Bijna bolvormig object rond de zon dat zijn baanomgeving niet vrijmaakte",
+          "source": {
+            "page": 8
+          },
+          "difficulty": 2,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H3-Q016"
+        },
+        {
+          "type": "multipleChoice",
+          "question": "Wat betekent planetoïde?",
+          "options": [
+            "Bijna bolvormig object rond de zon dat zijn baanomgeving niet vrijmaakte",
+            "Klein meestal rotsachtig object",
+            "Vermoedelijk bolvormige verre verzameling ijzige objecten",
+            "Heet gas stijgt en afgekoeld gas zakt"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Klein meestal rotsachtig object",
+          "source": {
+            "page": 8
+          },
+          "difficulty": 1,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H3-Q017"
+        },
+        {
+          "type": "multipleChoice",
+          "question": "Wat betekent komeet?",
+          "options": [
+            "Koelere donkere gebieden door magnetische velden",
+            "Stof- en gasnevel waaruit het zonnestelsel ontstond",
+            "Object van ijs, stof en gesteente",
+            "Grote bogen of kolommen heet plasma"
+          ],
+          "correctAnswer": 2,
+          "explanation": "Object van ijs, stof en gesteente",
+          "source": {
+            "page": 8
+          },
+          "difficulty": 1,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H3-Q018"
+        },
+        {
+          "type": "multipleChoice",
+          "question": "Wat betekent meteoroïde?",
+          "options": [
+            "Stof- en gasnevel waaruit het zonnestelsel ontstond",
+            "Heet gas stijgt en afgekoeld gas zakt",
+            "Klein meestal rotsachtig object",
+            "Klein object in de ruimte"
+          ],
+          "correctAnswer": 3,
+          "explanation": "Klein object in de ruimte",
+          "source": {
+            "page": 8
+          },
+          "difficulty": 1,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H3-Q019"
+        },
+        {
+          "type": "multipleChoice",
+          "question": "Wat betekent meteoor?",
+          "options": [
+            "Korrelige structuur van de fotosfeer",
+            "Heet gas stijgt en afgekoeld gas zakt",
+            "Lichtverschijnsel bij binnendringen in de dampkring",
+            "Overblijfsel dat het aardoppervlak bereikt"
+          ],
+          "correctAnswer": 2,
+          "explanation": "Lichtverschijnsel bij binnendringen in de dampkring",
+          "source": {
+            "page": 8
+          },
+          "difficulty": 1,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H3-Q020"
+        },
+        {
+          "type": "open",
+          "question": "Leg het begrip meteoor uit in je eigen woorden.",
+          "correctAnswer": "Lichtverschijnsel bij binnendringen in de dampkring",
+          "explanation": "Lichtverschijnsel bij binnendringen in de dampkring",
+          "source": {
+            "page": 8
+          },
+          "difficulty": 2,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H3-Q021"
+        },
+        {
+          "type": "multipleChoice",
+          "question": "Wat betekent meteoriet?",
+          "options": [
+            "Bouwstenen van planeten",
+            "Heet gas stijgt en afgekoeld gas zakt",
+            "Overblijfsel dat het aardoppervlak bereikt",
+            "Koelere donkere gebieden door magnetische velden"
+          ],
+          "correctAnswer": 2,
+          "explanation": "Overblijfsel dat het aardoppervlak bereikt",
+          "source": {
+            "page": 8
+          },
+          "difficulty": 1,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H3-Q022"
+        },
+        {
+          "type": "multipleChoice",
+          "question": "Wat betekent kuipergordel?",
+          "options": [
+            "Klein object in de ruimte",
+            "Lichtverschijnsel bij binnendringen in de dampkring",
+            "Stroom geladen deeltjes uit de zon",
+            "Schijfvormig gebied met ijzige objecten voorbij Neptunus"
+          ],
+          "correctAnswer": 3,
+          "explanation": "Schijfvormig gebied met ijzige objecten voorbij Neptunus",
+          "source": {
+            "page": 8
+          },
+          "difficulty": 1,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H3-Q023"
+        },
+        {
+          "type": "multipleChoice",
+          "question": "Wat betekent oortwolk?",
+          "options": [
+            "Zichtbare lichtgevende laag van de zon",
+            "IJle kleurlaag van de zon",
+            "Grote bogen of kolommen heet plasma",
+            "Vermoedelijk bolvormige verre verzameling ijzige objecten"
+          ],
+          "correctAnswer": 3,
+          "explanation": "Vermoedelijk bolvormige verre verzameling ijzige objecten",
+          "source": {
+            "page": 8
+          },
+          "difficulty": 1,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H3-Q024"
+        },
+        {
+          "type": "open",
+          "question": "Leg het begrip oortwolk uit in je eigen woorden.",
+          "correctAnswer": "Vermoedelijk bolvormige verre verzameling ijzige objecten",
+          "explanation": "Vermoedelijk bolvormige verre verzameling ijzige objecten",
+          "source": {
+            "page": 8
+          },
+          "difficulty": 2,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H3-Q025"
+        },
+        {
+          "type": "multipleChoice",
+          "question": "Wat betekent astronomische eenheid?",
+          "options": [
+            "Korrelige structuur van de fotosfeer",
+            "Grote bogen of kolommen heet plasma",
+            "Gemiddelde afstand aarde-zon",
+            "Stroom geladen deeltjes uit de zon"
+          ],
+          "correctAnswer": 2,
+          "explanation": "Gemiddelde afstand aarde-zon",
+          "source": {
+            "page": 8
+          },
+          "difficulty": 1,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H3-Q026"
+        },
+        {
+          "type": "trueFalse",
+          "question": "Alle reuzenplaneten hebben ringen.",
+          "correctAnswer": true,
+          "explanation": "Dit geldt voor alle vier.",
+          "source": {
+            "page": 7
+          },
+          "difficulty": 2,
+          "priority": "high",
+          "tags": [],
+          "id": "H3-Q027"
+        },
+        {
+          "type": "trueFalse",
+          "question": "Er bestaan rechtstreekse beelden van de Oortwolk.",
+          "correctAnswer": false,
+          "explanation": "De Oortwolk is hypothetisch.",
+          "source": {
+            "page": 8
+          },
+          "difficulty": 2,
+          "priority": "high",
+          "tags": [],
+          "id": "H3-Q028"
+        },
+        {
+          "type": "numeric",
+          "question": "Hoeveel miljoen km is 30 AE?",
+          "correctAnswer": 4500,
+          "explanation": "30 × 150 = 4500 miljoen km.",
+          "source": {
+            "page": 8
+          },
+          "difficulty": 3,
+          "priority": "high",
+          "tags": [],
+          "unit": "miljoen km",
+          "tolerance": 0.01,
+          "id": "H3-Q029"
+        },
+        {
+          "type": "numeric",
+          "question": "Hoeveel AE is 750 miljoen km?",
+          "correctAnswer": 5,
+          "explanation": "750 / 150 = 5 AE.",
+          "source": {
+            "page": 8
+          },
+          "difficulty": 3,
+          "priority": "high",
+          "tags": [],
+          "unit": "AE",
+          "tolerance": 0.01,
+          "id": "H3-Q030"
+        },
+        {
+          "type": "ordering",
+          "question": "Rangschik de planeten vanaf de zon.",
+          "correctAnswer": [
+            "Mercurius",
+            "Venus",
+            "Aarde",
+            "Mars",
+            "Jupiter",
+            "Saturnus",
+            "Uranus",
+            "Neptunus"
+          ],
+          "explanation": "Van binnen naar buiten.",
+          "source": {
+            "page": 7
+          },
+          "difficulty": 2,
+          "priority": "high",
+          "tags": [],
+          "id": "H3-Q031"
+        },
+        {
+          "type": "ordering",
+          "question": "Rangschik de lagen van de zon van binnen naar buiten.",
+          "correctAnswer": [
+            "Kern",
+            "Stralingstransportlaag",
+            "Convectielaag",
+            "Fotosfeer",
+            "Chromosfeer",
+            "Corona"
+          ],
+          "explanation": "Dit is de volgorde in de cursus.",
+          "source": {
+            "page": 6
+          },
+          "difficulty": 2,
+          "priority": "high",
+          "tags": [],
+          "id": "H3-Q032"
+        },
+        {
+          "type": "ordering",
+          "question": "Rangschik de stappen van het ontstaan van het zonnestelsel volgens de cursus.",
+          "correctAnswer": [
+            "Zonnenevel",
+            "Samentrekking",
+            "Draaiende schijf",
+            "Ontstaan zon",
+            "Planetesimalen",
+            "Rotsplaneten",
+            "Reuzenplaneten"
+          ],
+          "explanation": "De zeven stappen uit de samenvatting.",
+          "source": {
+            "page": 7
+          },
+          "difficulty": 2,
+          "priority": "high",
+          "tags": [],
+          "id": "H3-Q033"
+        },
+        {
+          "type": "multipleSelect",
+          "question": "Welke zijn gasreuzen?",
+          "correctAnswer": [
+            0,
+            2
+          ],
+          "explanation": "Jupiter en Saturnus.",
+          "source": {
+            "page": 7
+          },
+          "difficulty": 2,
+          "priority": "high",
+          "tags": [],
+          "options": [
+            "Jupiter",
+            "Uranus",
+            "Saturnus",
+            "Neptunus"
+          ],
+          "id": "H3-Q034"
+        },
+        {
+          "type": "multipleSelect",
+          "question": "Welke zijn aardse planeten?",
+          "correctAnswer": [
+            0,
+            2,
+            3,
+            5
+          ],
+          "explanation": "Mercurius, Venus, Aarde en Mars.",
+          "source": {
+            "page": 7
+          },
+          "difficulty": 2,
+          "priority": "high",
+          "tags": [],
+          "options": [
+            "Mars",
+            "Jupiter",
+            "Venus",
+            "Aarde",
+            "Neptunus",
+            "Mercurius"
+          ],
+          "id": "H3-Q035"
+        },
+        {
+          "type": "matching",
+          "question": "Koppel het type planeet aan een voorbeeld.",
+          "correctAnswer": {
+            "Gasreus": "Jupiter",
+            "IJsreus": "Neptunus",
+            "Aardse planeet": "Mars",
+            "Dwergplaneet": "Pluto"
+          },
+          "explanation": "De vier categorieën.",
+          "source": {
+            "page": 7
+          },
+          "difficulty": 2,
+          "priority": "high",
+          "tags": [],
+          "id": "H3-Q036"
+        },
+        {
+          "type": "fill",
+          "question": "Vul in: de planetoïdengordel ligt tussen Mars en ...",
+          "correctAnswer": [
+            "Jupiter"
+          ],
+          "explanation": "Tussen de aardse planeten en reuzenplaneten.",
+          "source": {
+            "page": 8
+          },
+          "difficulty": 2,
+          "priority": "high",
+          "tags": [],
+          "id": "H3-Q037"
+        },
+        {
+          "type": "open",
+          "question": "Waarom ontstaat poollicht?",
+          "correctAnswer": "Geladen deeltjes van de zon botsen bij de polen met gassen in de atmosfeer.",
+          "explanation": "Het aardmagnetisch veld leidt deeltjes naar de poolgebieden.",
+          "source": {
+            "page": 6
+          },
+          "difficulty": 3,
+          "priority": "high",
+          "tags": [],
+          "id": "H3-Q038"
+        }
+      ]
+    },
+    {
+      "id": "H4",
+      "title": "Het heelal",
+      "questions": [
+        {
+          "type": "multipleChoice",
+          "question": "Wat betekent heelal?",
+          "options": [
+            "Afstand die licht in één jaar aflegt",
+            "Grootschalige structuur van lange filamenten",
+            "Supercluster waartoe de Lokale Groep behoort",
+            "Alle ruimte, tijd, materie en energie"
+          ],
+          "correctAnswer": 3,
+          "explanation": "Alle ruimte, tijd, materie en energie",
+          "source": {
+            "page": 9
+          },
+          "difficulty": 1,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H4-Q001"
+        },
+        {
+          "type": "multipleChoice",
+          "question": "Wat betekent melkweg?",
+          "options": [
+            "Supercluster waartoe de Lokale Groep behoort",
+            "Alle ruimte, tijd, materie en energie",
+            "Afgeplat deel van de Melkweg waarin de zon ligt",
+            "Sterrenstelsel waartoe de zon behoort"
+          ],
+          "correctAnswer": 3,
+          "explanation": "Sterrenstelsel waartoe de zon behoort",
+          "source": {
+            "page": 9
+          },
+          "difficulty": 1,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H4-Q002"
+        },
+        {
+          "type": "open",
+          "question": "Leg het begrip melkweg uit in je eigen woorden.",
+          "correctAnswer": "Sterrenstelsel waartoe de zon behoort",
+          "explanation": "Sterrenstelsel waartoe de zon behoort",
+          "source": {
+            "page": 9
+          },
+          "difficulty": 2,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H4-Q003"
+        },
+        {
+          "type": "multipleChoice",
+          "question": "Wat betekent lokale groep?",
+          "options": [
+            "Groep sterrenstelsels waartoe de Melkweg behoort",
+            "Gebied rond de schijf van de Melkweg",
+            "Supercluster waartoe de Lokale Groep behoort",
+            "Sterrenstelsel waartoe de zon behoort"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Groep sterrenstelsels waartoe de Melkweg behoort",
+          "source": {
+            "page": 9
+          },
+          "difficulty": 1,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H4-Q004"
+        },
+        {
+          "type": "multipleChoice",
+          "question": "Wat betekent virgo-supercluster?",
+          "options": [
+            "Grootschalige structuur van lange filamenten",
+            "Gebied rond de schijf van de Melkweg",
+            "Alle ruimte, tijd, materie en energie",
+            "Supercluster waartoe de Lokale Groep behoort"
+          ],
+          "correctAnswer": 3,
+          "explanation": "Supercluster waartoe de Lokale Groep behoort",
+          "source": {
+            "page": 9
+          },
+          "difficulty": 1,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H4-Q005"
+        },
+        {
+          "type": "multipleChoice",
+          "question": "Wat betekent lichtjaar?",
+          "options": [
+            "Alle ruimte, tijd, materie en energie",
+            "Afstand die licht in één jaar aflegt",
+            "Groep sterrenstelsels waartoe de Melkweg behoort",
+            "Grootschalige structuur van lange filamenten"
+          ],
+          "correctAnswer": 1,
+          "explanation": "Afstand die licht in één jaar aflegt",
+          "source": {
+            "page": 9
+          },
+          "difficulty": 1,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H4-Q006"
+        },
+        {
+          "type": "open",
+          "question": "Leg het begrip lichtjaar uit in je eigen woorden.",
+          "correctAnswer": "Afstand die licht in één jaar aflegt",
+          "explanation": "Afstand die licht in één jaar aflegt",
+          "source": {
+            "page": 9
+          },
+          "difficulty": 2,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H4-Q007"
+        },
+        {
+          "type": "multipleChoice",
+          "question": "Wat betekent kosmisch web?",
+          "options": [
+            "Groep sterrenstelsels waartoe de Melkweg behoort",
+            "Gebied rond de schijf van de Melkweg",
+            "Alle ruimte, tijd, materie en energie",
+            "Grootschalige structuur van lange filamenten"
+          ],
+          "correctAnswer": 3,
+          "explanation": "Grootschalige structuur van lange filamenten",
+          "source": {
+            "page": 9
+          },
+          "difficulty": 1,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H4-Q008"
+        },
+        {
+          "type": "multipleChoice",
+          "question": "Wat betekent halo?",
+          "options": [
+            "Gebied rond de schijf van de Melkweg",
+            "Grootschalige structuur van lange filamenten",
+            "Alle ruimte, tijd, materie en energie",
+            "Sterrenstelsel waartoe de zon behoort"
+          ],
+          "correctAnswer": 0,
+          "explanation": "Gebied rond de schijf van de Melkweg",
+          "source": {
+            "page": 10
+          },
+          "difficulty": 1,
+          "priority": "medium",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H4-Q009"
+        },
+        {
+          "type": "multipleChoice",
+          "question": "Wat betekent schijf?",
+          "options": [
+            "Sterrenstelsel waartoe de zon behoort",
+            "Grootschalige structuur van lange filamenten",
+            "Afgeplat deel van de Melkweg waarin de zon ligt",
+            "Afstand die licht in één jaar aflegt"
+          ],
+          "correctAnswer": 2,
+          "explanation": "Afgeplat deel van de Melkweg waarin de zon ligt",
+          "source": {
+            "page": 10
+          },
+          "difficulty": 1,
+          "priority": "high",
+          "tags": [
+            "begrippen"
+          ],
+          "id": "H4-Q010"
+        },
+        {
+          "type": "trueFalse",
+          "question": "Een lichtjaar is een tijdsduur.",
+          "correctAnswer": false,
+          "explanation": "Het is een afstand.",
+          "source": {
+            "page": 9
+          },
+          "difficulty": 2,
+          "priority": "high",
+          "tags": [],
+          "id": "H4-Q011"
+        },
+        {
+          "type": "trueFalse",
+          "question": "De aarde ligt in het centrum van het heelal.",
+          "correctAnswer": false,
+          "explanation": "De aarde is geen centraal punt.",
+          "source": {
+            "page": 9
+          },
+          "difficulty": 2,
+          "priority": "high",
+          "tags": [],
+          "id": "H4-Q012"
+        },
+        {
+          "type": "numeric",
+          "question": "Hoeveel miljoen km is 4,3 lichtminuten bij 300.000 km/s?",
+          "correctAnswer": 77.4,
+          "explanation": "4,3 × 60 × 300.000 = 77,4 miljoen km.",
+          "source": {
+            "page": 10
+          },
+          "difficulty": 3,
+          "priority": "high",
+          "tags": [],
+          "unit": "miljoen km",
+          "tolerance": 0.01,
+          "id": "H4-Q013"
+        },
+        {
+          "type": "ordering",
+          "question": "Rangschik van klein naar groot.",
+          "correctAnswer": [
+            "Aarde",
+            "Zonnestelsel",
+            "Melkweg",
+            "Lokale Groep",
+            "Virgo-supercluster",
+            "Heelal"
+          ],
+          "explanation": "Elke structuur maakt deel uit van de volgende.",
+          "source": {
+            "page": 9
+          },
+          "difficulty": 2,
+          "priority": "high",
+          "tags": [],
+          "id": "H4-Q014"
+        },
+        {
+          "type": "matching",
+          "question": "Koppel de afstanden volgens de cursus.",
+          "correctAnswer": {
+            "Aarde – maan": "1,3 lichtseconden",
+            "Aarde – zon": "8,3 lichtminuten",
+            "Aarde – Pluto": "5,5 lichtuur",
+            "Rand zonnestelsel": "2 lichtjaar"
+          },
+          "explanation": "Dit zijn de benaderingen uit de cursustabel.",
+          "source": {
+            "page": 10
+          },
+          "difficulty": 2,
+          "priority": "high",
+          "tags": [],
+          "id": "H4-Q015"
+        },
+        {
+          "type": "fill",
+          "question": "Vul in: de zon ligt in de ... van de Melkweg.",
+          "correctAnswer": [
+            "schijf"
+          ],
+          "explanation": "Niet in de kern.",
+          "source": {
+            "page": 10
+          },
+          "difficulty": 2,
+          "priority": "high",
+          "tags": [],
+          "id": "H4-Q016"
+        },
+        {
+          "id": "H4-QIMG",
+          "type": "imageLabel",
+          "question": "Welk verdikt centraal gebied van de Melkweg wijst A aan?",
+          "correctAnswer": [
+            "kernzone",
+            "centrale verdikking",
+            "bulge"
+          ],
+          "explanation": "De kernzone is de centrale verdikking van de schijf.",
+          "difficulty": 2,
+          "priority": "high",
+          "source": {
+            "page": 10
+          },
+          "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAoAAAAEECAIAAAA3ZhInAAARx0lEQVR4nO3dTagcZb7A4TJo9IKi4mDEjUIIaBBBsnIUhMgFDTETbnKNSIgh40AWOnfjzoUIbl2MuhDkREII6gyKd1SOcv0AQVciCCOCElxklWSUIOI4fnDuop2etrtPn6rqqnq/nmcV4zF2quv9//qt/rpgbW2tAgCGtSn0DQCAEgkwAAQgwAAQgAADQAACDAABCDAABCDAABCAAANAAAIMAAEIMAAEIMAAEIAAA0AAAgwAAQgwAAQgwAAQgAADQAACDAABCDAABCDAABDAhaFvABTk+Kvvhr4JG3tg787QNwGKcMHa2lro2wCJSaKjw1NuaESA4ReyOhiphkqAKUcMfU0iPA4UDEOAycow8ZCHuRx8aESASVIfs95kH4y7DyoBJnIdTmoDOiHud0ogwMSik5lr2mbPeUI2BJgwlhmjpidzOalIiwAzhNaT0VhkSc49oiXAdK/dyDPvGIxTlBgIMB1oOs4MMiLkNGZgAkwbjUaVOUWinOf0SoCpxSQCq4BuCTDz1Z81Bg3FskxYhgDzbzWniVECc1lBNCLARTMvoD/WF4sJcHEMBRjYe++9t3PnzqqqLr7kkqePv7J588Xr/aR1V5QLQ98AhlAnulY+9OTFF1+sqmrTpk3//P77qy78x3/tvXu9JTn5+5Zk9uyAc7Zhd61w6NtPP/10zTXXfP311w899NDTTz993333vfDCC5M/YJ0WS4BzYzFDVFZXV3ft2nXrrbeurKxs37790ksvPXfu3CWXXDL3h63forgEnQOLFqI1uv68b9++G2+8cdu2bV988cWbb765d+/euT88uVTnrmvXqHNiB5ywxd21OCG477//fsuWLd98882XX355/fXXP/LII08++eT9999/8uTJRn+OxZ4lAU6MzS4k5JVXXtm3b9+OHTs++uijqqref//9O+6447LLLjt37tzFF6/7WugFTICcuASdBo9/IU5bt249derUev92dP15//79o3+87bbbrrrqqq+++uqtt97as2dPi/9d/WvUxkL87ICjprsQra1bt45/PbfB33777ZYtW7777rvPP/9827Zto988dOjQiRMnDh48eOLEia5uiUGRKAGO0YLlZC1BDCbrOzLb4JMnTx48ePDmm2/+5JNPxr/58ssv79+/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",
+          "imageAlt": "Schematisch zijaanzicht van de Melkweg met pijl A.",
+          "tags": []
+        }
+      ]
+    }
+  ]
+}</script><script>
+'use strict';const $=id=>document.getElementById(id), el=(tag,txt)=>{let x=document.createElement(tag);if(txt!==undefined)x.textContent=txt;return x}, shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}, norm=s=>String(s).trim().toLowerCase().normalize('NFC').replace(/[.!?]$/,'');let data,all,history={},queue=[],pos=0,results=[],readAnswer,locked=false,exam=false,review=false;const types=['multipleChoice','multipleSelect','trueFalse','open','fill','numeric','ordering','matching','imageLabel'];
+function validate(d){if(!d||d.schemaVersion!=='1.0'||!d.id||!d.title||!d.subject||!Array.isArray(d.chapters)||!d.chapters.length)throw Error('Ongeldig cursusformaat (schema 1.0 vereist).');let ids=new Set(),cs=new Set();for(let c of d.chapters){if(!c.id||cs.has(c.id)||!c.title||!Array.isArray(c.questions))throw Error('Ongeldig hoofdstuk');cs.add(c.id);for(let q of c.questions){let a=q.correctAnswer,o=q.options;let idx=x=>Number.isInteger(x)&&x>=0&&x<o.length;let ok=q.id&&!ids.has(q.id)&&types.includes(q.type)&&typeof q.question==='string'&&typeof q.explanation==='string'&&[1,2,3].includes(q.difficulty)&&['high','medium','low'].includes(q.priority);switch(q.type){case'multipleChoice':ok=ok&&Array.isArray(o)&&o.length>=2&&o.every(x=>typeof x==='string')&&idx(a);break;case'multipleSelect':ok=ok&&Array.isArray(o)&&o.length>=2&&Array.isArray(a)&&a.length>0&&a.every(idx)&&new Set(a).size===a.length;break;case'trueFalse':ok=ok&&typeof a==='boolean';break;case'numeric':ok=ok&&Number.isFinite(a)&&(q.tolerance===undefined||Number.isFinite(q.tolerance)&&q.tolerance>=0);break;case'ordering':case'fill':case'imageLabel':ok=ok&&Array.isArray(a)&&a.length>0&&a.every(x=>typeof x==='string');break;case'open':ok=ok&&typeof a==='string';break;case'matching':ok=ok&&a&&typeof a==='object'&&!Array.isArray(a)&&Object.keys(a).length>0&&Object.values(a).every(x=>typeof x==='string');break}if(q.type==='imageLabel')ok=ok&&typeof q.image==='string';if(!ok)throw Error('Ongeldige vraag: '+q.id);ids.add(q.id)}}if(!ids.size)throw Error('Geen vragen gevonden');}
+function save(){try{localStorage.setItem('leerstof:'+data.id,JSON.stringify(history))}catch(e){$('error').textContent='Lokale opslag niet beschikbaar; voortgang blijft alleen in deze sessie.'}}
+function load(d){validate(d);data=d;all=d.chapters.flatMap(c=>c.questions.map(q=>({...q,chapter:c.id,chapterTitle:c.title})));try{history=JSON.parse(localStorage.getItem('leerstof:'+d.id)||'{}')||{}}catch(e){history={}}$('course').textContent=d.subject+' · '+d.title+' ('+all.length+' vragen)';$('chapter').replaceChildren(new Option('Alle hoofdstukken','all'),...d.chapters.map(c=>new Option(c.title,c.id)));stats();}
+function stats(){let root=$('stats');root.replaceChildren(el('h3','Studievoortgang'));for(let c of data.chapters){let qs=all.filter(q=>q.chapter===c.id),n=qs.filter(q=>history[q.id]?.last===true).length;let line=el('p',c.title+' — '+n+'/'+qs.length+' laatst correct');let bar=el('progress');bar.max=qs.length||1;bar.value=n;root.append(line,bar)}}
+function screen(id){for(let x of ['setup','quiz','finish'])$(x).hidden=x!==id}function begin(qs){queue=qs;pos=0;results=[];review=false;screen('quiz');render()}
+$('start').onclick=()=>{let m=$('mode').value;exam=m==='exam';let qs=all.filter(q=>($('chapter').value==='all'||q.chapter===$('chapter').value)&&($('difficulty').value==='all'||q.difficulty===$('difficulty').value)&&($('priority').value==='all'||q.priority===$('priority').value));if(m==='wrong')qs=qs.filter(q=>history[q.id]?.last===false);if(m==='terms')qs=qs.filter(q=>q.tags?.includes('begrippen'));if(m==='daily')qs=qs.filter(q=>!history[q.id]||history[q.id].due<=Date.now());qs=shuffle(qs);if(m==='adaptive')qs.sort((a,b)=>(history[a.id]?.last===false?0:history[a.id]?2:1)-(history[b.id]?.last===false?0:history[b.id]?2:1));if(!qs.length){$('error').textContent='Geen vragen voor deze selectie.';return}$('error').textContent='';begin(qs.slice(0,Number($('count').value)))};
+function render(){locked=false;let q=queue[pos],a=q.correctAnswer,root=$('answer');$('counter').textContent=`Vraag ${pos+1} van ${queue.length}`;$('progress').max=queue.length;$('progress').value=pos;$('meta').textContent=q.chapterTitle+' · '+({high:'✓ Belangrijk',medium:'● Gemiddeld',low:'× Aanvullend'}[q.priority])+' · Niveau '+q.difficulty;$('question').textContent=q.question;root.replaceChildren();$('picture').replaceChildren();$('feedback').replaceChildren();$('check').hidden=false;$('next').hidden=true;$('check').textContent=exam?'Antwoord opslaan':'Controleer antwoord';if(q.image&&/^(https:\/\/|data:image\/(png|jpeg|webp);base64,)/i.test(q.image)){let im=el('img');im.src=q.image;im.alt=q.imageAlt||'Afbeelding bij de vraag';$('picture').append(im)}
+if(['multipleChoice','multipleSelect','trueFalse'].includes(q.type)){let opts=q.type==='trueFalse'?['Juist','Fout']:q.options;for(let i of shuffle(opts.map((_,i)=>i))){let l=el('label');l.className='choice';let x=el('input');x.type=q.type==='multipleSelect'?'checkbox':'radio';x.name='option';x.value=i;l.append(x,document.createTextNode(opts[i]));root.append(l)}readAnswer=()=>{let v=[...root.querySelectorAll('input:checked')].map(x=>Number(x.value));return v.length?q.type==='multipleSelect'?v:q.type==='trueFalse'?v[0]===0:v[0]:undefined}}
+else if(q.type==='ordering'){let selected=[],pool=shuffle(a),draw=()=>{root.replaceChildren(el('p',selected.map((x,i)=>`${i+1}. ${x}`).join(' → ')||'Klik in de juiste volgorde'));for(let x of pool){let b=el('button',x);b.className='secondary';b.onclick=()=>{selected.push(x);pool.splice(pool.indexOf(x),1);draw()};root.append(b)}let b=el('button','Wis volgorde');b.className='secondary';b.onclick=()=>{selected=[];pool=shuffle(a);draw()};root.append(b)};draw();readAnswer=()=>selected.length===a.length?[...selected]:undefined}
+else if(q.type==='matching'){let entries=Object.entries(a),opts=shuffle([...new Set(Object.values(a))]);for(let [k] of entries){let l=el('label',k+' '),s=el('select');s.append(new Option('Kies…',''),...opts.map(x=>new Option(x,x)));l.append(s);root.append(l)}readAnswer=()=>{let v=[...root.querySelectorAll('select')].map(x=>x.value);return v.every(Boolean)?Object.fromEntries(entries.map(([k],i)=>[k,v[i]])):undefined}}
+else{let x=el(q.type==='open'?'textarea':'input');if(q.type==='open')x.rows=4;else x.type='text';x.placeholder=q.unit?'Antwoord in '+q.unit:'Schrijf je antwoord';root.append(x);readAnswer=()=>x.value.trim()||undefined}}
+function grade(q,v){let a=q.correctAnswer;switch(q.type){case'open':return null;case'numeric':return /^[-+]?\d+(?:[.,]\d+)?$/.test(v)&&Math.abs(Number(v.replace(',','.'))-a)<=(q.tolerance??0)+1e-10;case'fill':case'imageLabel':return a.some(x=>norm(x)===norm(v));case'ordering':return JSON.stringify(a)===JSON.stringify(v);case'multipleSelect':return a.length===v.length&&a.every(x=>v.includes(x));case'matching':return Object.keys(a).every(k=>a[k]===v[k]);default:return a===v}}
+function model(q){let a=q.correctAnswer;return q.type==='multipleChoice'?q.options[a]:q.type==='multipleSelect'?a.map(i=>q.options[i]).join(', '):q.type==='trueFalse'?(a?'Juist':'Fout'):q.type==='matching'?Object.entries(a).map(([k,v])=>k+' → '+v).join('; '):Array.isArray(a)?a.join(q.type==='ordering'?' → ':' / '):String(a)+(q.unit?' '+q.unit:'')}
+function persist(r){let old=history[r.q.id]||{},streak=r.ok?(old.streak||0)+1:0;history[r.q.id]={last:r.ok,streak,attempts:(old.attempts||0)+1,due:Date.now()+(r.ok?Math.min(30,2**(streak-1)):0)*86400000};save()}
+function feedback(r,root){let box=el('div');box.className='feedback';let status=el('strong',r.ok===null?'Zelf beoordelen':r.ok?'✓ Correct':'✗ Niet correct');status.className=r.ok===null?'':r.ok?'good':'bad';box.append(status,el('p','Modelantwoord: '+model(r.q)),el('p',r.q.explanation));if(r.q.source?.page)box.append(el('small','Bron: samenvatting p. '+r.q.source.page));root.append(box);if(r.ok===null){for(let ok of [true,false]){let b=el('button',ok?'Mijn antwoord klopt':'Nog oefenen');b.onclick=()=>{r.ok=ok;persist(r);if(exam)showReport();else{$('feedback').replaceChildren();feedback(r,$('feedback'));$('next').hidden=false}};box.append(b)}}}
+$('check').onclick=()=>{if(locked)return;let v=readAnswer();if(v===undefined){$('feedback').textContent='Vul eerst je antwoord in.';return}locked=true;let q=queue[pos],r={q,v,ok:grade(q,v)};results.push(r);if(r.ok!==null)persist(r);$('answer').querySelectorAll('input,button,select,textarea').forEach(x=>x.disabled=true);$('check').hidden=true;$('feedback').replaceChildren();if(!exam)feedback(r,$('feedback'));$('next').hidden=!exam&&r.ok===null;$('next').textContent=pos===queue.length-1?'Bekijk resultaat':'Volgende vraag'};
+$('next').onclick=()=>{if(++pos===queue.length){screen('finish');showReport()}else render()};function showReport(){let root=$('report');root.replaceChildren();let n=results.filter(r=>r.ok===true).length,pending=results.filter(r=>r.ok===null).length;root.append(el('h3',`${n}/${results.length} correct · ${Math.round(n/results.length*100)}%`));if(pending)root.append(el('p',pending+' open vragen nog zelf beoordelen.'));for(let r of results){let div=el('div');div.append(el('h4',r.q.question),el('p','Jouw antwoord: '+(r.q.type==='multipleChoice'?r.q.options[r.v]:r.q.type==='multipleSelect'?r.v.map(i=>r.q.options[i]).join(', '):r.q.type==='trueFalse'?(r.v?'Juist':'Fout'):typeof r.v==='object'?JSON.stringify(r.v):r.v)));feedback(r,div);root.append(div)}$('retry').disabled=!!pending||!results.some(r=>r.ok===false)}
+$('retry').onclick=()=>{exam=false;begin(results.filter(r=>r.ok===false).map(r=>r.q))};$('home').onclick=$('quit').onclick=()=>{stats();screen('setup')};$('reset').onclick=()=>{if(confirm('Voortgang van deze cursus wissen?')){history={};save();stats()}};$('file').onchange=async e=>{try{load(JSON.parse(await e.target.files[0].text()));$('error').textContent=''}catch(err){$('error').textContent=err.message}e.target.value=''};load(JSON.parse($('builtin').textContent));
+</script></html>
